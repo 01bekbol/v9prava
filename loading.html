@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Загрузка...</title>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+			body {
+				font-family: Arial, sans-serif;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				min-height: 100vh;
+				background: white;
+				flex-direction: column;
+			}
+			.splash-screen {
+				text-align: center;
+				padding: 20px;
+			}
+			.splash-screen img {
+				width: 180px;
+				margin-bottom: 20px;
+			}
+			.splash-screen p {
+				color: #888;
+				font-size: 14px;
+			}
+		</style>
+		<script>
+			setTimeout(() => {
+				window.location.href = 'udo.html' // Переход на страницу удостоверения
+			}, 4000) // 4000 миллисекунд = 4 секунды
+		</script>
+	</head>
+	<body>
+		<div class="splash-screen">
+			<img src="./eg-removebg-preview.png" alt="Logo" />
+			<p>При поддержке Министерства цифрового развития</p>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+		/>
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+		<title>Цифровые документы</title>
+		<link rel="stylesheet" href="style.css" />
+		<link rel="manifest" href="manifest.json" />
+		<link rel="icon" type="image/png" href="favicon.png" />
+		<link rel="apple-touch-icon" href="icon-512.png" />
+	</head>
+	<body>
+		<!-- ЭКРАН 1: ГЛАВНЫЙ СПИСОК -->
+		<div id="view-list" class="view active">
+			<header class="main-header">
+				<button class="header-back">
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="black"
+						stroke-width="2.5"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
+						<polyline points="15 18 9 12 15 6" />
+					</svg>
+				</button>
+				<div class="header-title">Цифровые документы</div>
+			</header>
+
+			<div class="main-container">
+				<h2 class="section-title">Мои документы</h2>
+
+				<div class="documents-list">
+					<!-- Удостоверение -->
+					<div class="doc-item" onclick="startLoading('view-document')">
+						<div class="doc-left">
+							<div class="icon-circle">
+								<img src="./card.png" class="doc-icon" />
+							</div>
+							<span class="doc-name">Удостоверение личности</span>
+						</div>
+						<svg
+							class="chevron"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="#D1D1D6"
+							stroke-width="2.5"
+						>
+							<polyline points="9 18 15 12 9 6" />
+						</svg>
+					</div>
+
+					<!-- Водительские права -->
+					<div class="doc-item" onclick="startLoading('view-license')">
+						<div class="doc-left">
+							<div class="icon-circle">
+								<img src="./press-pass.png" class="doc-icon" />
+							</div>
+							<span class="doc-name">Водительские права</span>
+						</div>
+						<svg
+							class="chevron"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="#D1D1D6"
+							stroke-width="2.5"
+						>
+							<polyline points="9 18 15 12 9 6" />
+						</svg>
+					</div>
+
+					<!-- Другие документы -->
+					<div class="doc-item">
+						<div class="doc-left">
+							<div class="icon-circle">
+								<img src="./id-card.png" class="doc-icon" />
+							</div>
+							<span class="doc-name">Паспорт вакцинации</span>
+						</div>
+						<svg
+							class="chevron"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="#D1D1D6"
+							stroke-width="2.5"
+						>
+							<polyline points="9 18 15 12 9 6" />
+						</svg>
+					</div>
+
+					<button class="update-list-btn">Обновить список документов</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- ЭКРАН 2: ЗАГРУЗКА -->
+		<div id="view-loading" class="view">
+			<div class="splash-screen">
+				<img src="./eg-removebg-preview.png" alt="Загрузка" />
+				<p>При поддержке Министерства цифрового развития</p>
+			</div>
+		</div>
+
+		<!-- ЭКРАН 3: УДОСТОВЕРЕНИЕ -->
+		<div id="view-document" class="view">
+			<header class="doc-header">
+				<button class="back-to-list" onclick="showView('view-list')">
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="black"
+						stroke-width="2.5"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
+						<polyline points="15 18 9 12 15 6" />
+					</svg>
+				</button>
+				<h1>Удостоверение личности</h1>
+			</header>
+
+			<div class="tabs-container">
+				<div class="tabs">
+					<button class="tab-btn active" onclick="switchTab('tab-document')">
+						Документ
+					</button>
+					<button class="tab-btn" onclick="switchTab('tab-requisites')">
+						Реквизиты
+					</button>
+				</div>
+			</div>
+
+			<div class="content-area">
+				<div id="tab-document" class="card-content">
+					<div class="photo-container">
+						<img src="bek.png" class="main-photo zoomable" />
+					</div>
+					<div class="actions">
+						<button class="primary-btn">
+							<img src="qr-icon.jpeg" class="button-icon" /> Предъявить документ
+						</button>
+						<button class="secondary-btn share-btn">Отправить документ</button>
+					</div>
+				</div>
+
+				<div id="tab-requisites" class="card-content" style="display: none">
+					<div class="requisites-list">
+						<!-- ФИО -->
+						<div class="req-item">
+							<div class="req-left">
+								<span class="label">ФИО</span>
+								<div class="val">Канат Бекбол Канатұлы</div>
+							</div>
+							<button class="copy-btn" onclick="copyValue(this)">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+								>
+									<rect x="9" y="9" width="13" height="13" rx="2"></rect>
+									<path
+										d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+									></path>
+								</svg>
+							</button>
+						</div>
+						<!-- ИИН -->
+						<div class="req-item">
+							<div class="req-left">
+								<span class="label">ИИН</span>
+								<div class="val">030422550082</div>
+							</div>
+							<button class="copy-btn" onclick="copyValue(this)">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+								>
+									<rect x="9" y="9" width="13" height="13" rx="2"></rect>
+									<path
+										d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+									></path>
+								</svg>
+							</button>
+						</div>
+						<!-- Дата рождения -->
+						<div class="req-item">
+							<div class="req-left">
+								<span class="label">Дата рождения</span>
+								<div class="val">22.04.2003</div>
+							</div>
+							<button class="copy-btn" onclick="copyValue(this)">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+								>
+									<rect x="9" y="9" width="13" height="13" rx="2"></rect>
+									<path
+										d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+									></path>
+								</svg>
+							</button>
+						</div>
+						<!-- Номер документа -->
+						<div class="req-item">
+							<div class="req-left">
+								<span class="label">Номер документа</span>
+								<div class="val">0306155544</div>
+							</div>
+							<button class="copy-btn" onclick="copyValue(this)">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+								>
+									<rect x="9" y="9" width="13" height="13" rx="2"></rect>
+									<path
+										d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+									></path>
+								</svg>
+							</button>
+						</div>
+						<!-- Дата выдачи -->
+						<div class="req-item">
+							<div class="req-left">
+								<span class="label">Дата выдачи</span>
+								<div class="val">10.06.2021</div>
+							</div>
+							<button class="copy-btn" onclick="copyValue(this)">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+								>
+									<rect x="9" y="9" width="13" height="13" rx="2"></rect>
+									<path
+										d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+									></path>
+								</svg>
+							</button>
+						</div>
+						<!-- Срок действия -->
+						<div class="req-item">
+							<div class="req-left">
+								<span class="label">Срок действия</span>
+								<div class="val">09.06.2031</div>
+							</div>
+							<button class="copy-btn" onclick="copyValue(this)">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+								>
+									<rect x="9" y="9" width="13" height="13" rx="2"></rect>
+									<path
+										d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+									></path>
+								</svg>
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- ЭКРАН 4: ВОДИТЕЛЬСКИЕ ПРАВА -->
+		<div id="view-license" class="view">
+			<header class="doc-header">
+				<button class="back-to-list" onclick="showView('view-list')">
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="black"
+						stroke-width="2.5"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
+						<polyline points="15 18 9 12 15 6" />
+					</svg>
+				</button>
+				<h1>Водительские права</h1>
+			</header>
+
+			<div class="tabs-container">
+				<div class="tabs">
+					<button class="tab-btn active" onclick="switchTab('tab-license-doc')">
+						Документ
+					</button>
+					<button class="tab-btn" onclick="switchTab('tab-license-req')">
+						Реквизиты
+					</button>
+				</div>
+			</div>
+
+			<div class="content-area">
+				<div id="tab-license-doc" class="card-content">
+					<div class="photo-container">
+						<img src="IMG_2179.jpeg" class="main-photo zoomable" />
+					</div>
+					<div class="actions">
+						<button class="primary-btn">
+							<img src="qr-icon.jpeg" class="button-icon" /> Предъявить документ
+						</button>
+						<button class="secondary-btn share-btn">Отправить документ</button>
+					</div>
+				</div>
+
+				<div id="tab-license-req" class="card-content" style="display: none">
+					<div class="requisites-list">
+						<!-- ФИО -->
+						<div class="req-item">
+							<div class="req-left">
+								<span class="label">ФИО</span>
+								<div class="val">Канат Бекбол Канатұлы</div>
+							</div>
+							<button class="copy-btn" onclick="copyValue(this)">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+								>
+									<rect x="9" y="9" width="13" height="13" rx="2"></rect>
+									<path
+										d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+									></path>
+								</svg>
+							</button>
+						</div>
+						<!-- ИИН -->
+						<div class="req-item">
+							<div class="req-left">
+								<span class="label">ИИН</span>
+								<div class="val">030422550082</div>
+							</div>
+							<button class="copy-btn" onclick="copyValue(this)">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+								>
+									<rect x="9" y="9" width="13" height="13" rx="2"></rect>
+									<path
+										d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+									></path>
+								</svg>
+							</button>
+						</div>
+						<!-- Номер документа -->
+						<div class="req-item">
+							<div class="req-left">
+								<span class="label">Номер документа</span>
+								<div class="val">AA 12345678</div>
+							</div>
+							<button class="copy-btn" onclick="copyValue(this)">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+								>
+									<rect x="9" y="9" width="13" height="13" rx="2"></rect>
+									<path
+										d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+									></path>
+								</svg>
+							</button>
+						</div>
+						<!-- Дата выдачи -->
+						<div class="req-item">
+							<div class="req-left">
+								<span class="label">Дата выдачи</span>
+								<div class="val">12.05.2021</div>
+							</div>
+							<button class="copy-btn" onclick="copyValue(this)">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+								>
+									<rect x="9" y="9" width="13" height="13" rx="2"></rect>
+									<path
+										d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+									></path>
+								</svg>
+							</button>
+						</div>
+						<!-- Срок действия -->
+						<div class="req-item">
+							<div class="req-left">
+								<span class="label">Срок действия</span>
+								<div class="val">11.05.2031</div>
+							</div>
+							<button class="copy-btn" onclick="copyValue(this)">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+								>
+									<rect x="9" y="9" width="13" height="13" rx="2"></rect>
+									<path
+										d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+									></path>
+								</svg>
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Модалка QR -->
+		<div class="modal" id="qrModal">
+			<div class="modal-content">
+				<span class="close" onclick="closeModal()">×</span>
+				<h2>Цифровой документ</h2>
+				<p class="modal-sub">Покажите QR-код сотруднику</p>
+				<img src="qr_4783412.png" alt="QR" class="qr-img" />
+				<p class="modal-footer">или скажите код</p>
+				<div class="code">790531</div>
+			</div>
+		</div>
+
+		<script src="script.js"></script>
+	</body>
+</html>

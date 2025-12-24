@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+		/>
+		<title>Kaspi ID</title>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<header>
+			<!-- Ссылка назад на главную -->
+			<button class="back-button" onclick="window.location.href='index.html'">
+				<svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="black"
+					stroke-width="2.5"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<polyline points="15 18 9 12 15 6" />
+				</svg>
+			</button>
+			<h1>Удостоверение личности</h1>
+		</header>
+
+		<div class="tabs-container">
+			<div class="tabs">
+				<button class="tab active" onclick="switchTab('document')">
+					Документ
+				</button>
+				<button class="tab" onclick="switchTab('requisites')">Реквизиты</button>
+			</div>
+		</div>
+
+		<div class="content-area">
+			<div id="document" class="card">
+				<div class="photo-container" id="photoContainer">
+					<img
+						src="bek.png"
+						alt="Удостоверение"
+						class="main-photo"
+						id="zoomablePhoto"
+					/>
+				</div>
+				<div class="actions">
+					<button class="primary">
+						<img src="qr-icon.jpeg" alt="" class="button-icon" />
+						Предъявить документ
+					</button>
+					<button class="secondary">
+						<svg
+							class="share-icon"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+						>
+							<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+							<polyline points="16 6 12 2 8 6"></polyline>
+							<line x1="12" y1="2" x2="12" y2="15"></line>
+						</svg>
+						Отправить документ
+					</button>
+				</div>
+			</div>
+
+			<div id="requisites" class="card" style="display: none">
+				<div class="requisites-list">
+					<div class="req-item">
+						<span class="label">ФИО</span>
+						<div class="val">Канат Бекбол Канатұлы</div>
+					</div>
+					<div class="req-item">
+						<span class="label">ИИН</span>
+						<div class="val">030422550082</div>
+					</div>
+					<div class="req-item">
+						<span class="label">Дата рождения</span>
+						<div class="val">22.04.2003</div>
+					</div>
+					<div class="req-item">
+						<span class="label">Номер документа</span>
+						<div class="val">0306155544</div>
+					</div>
+					<div class="req-item">
+						<span class="label">Дата выдачи</span>
+						<div class="val">10.06.2021</div>
+					</div>
+					<div class="req-item">
+						<span class="label">Срок действия</span>
+						<div class="val">09.06.2031</div>
+					</div>
+				</div>
+				<div class="actions">
+					<button class="secondary">
+						<svg
+							class="share-icon"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+						>
+							<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+							<polyline points="16 6 12 2 8 6"></polyline>
+							<line x1="12" y1="2" x2="12" y2="15"></line>
+						</svg>
+						Отправить документ
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Модалка QR -->
+		<div class="modal" id="qrModal">
+			<div class="modal-content">
+				<span class="close" onclick="closeModal()">×</span>
+				<h2>Удостоверение личности</h2>
+				<p class="modal-sub">Покажите QR-код сотруднику</p>
+				<img src="qr_4783412.png" alt="QR" class="qr-img" />
+				<p class="modal-footer">или скажите код</p>
+				<div class="code">478341</div>
+			</div>
+		</div>
+
+		<script src="script.js"></script>
+	</body>
+</html>
